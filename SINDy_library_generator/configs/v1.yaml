@@ -1,0 +1,20 @@
+# Full v1 (DESIGN §1, §11).
+data:
+  N: 512
+  D0: 3
+model:
+  d: 128
+  heads: 4
+  L: 6
+  R: 2
+  F: 16
+  K: 64
+train:
+  batch_size: 64
+  lr: 3.0e-4
+  weight_decay: 0.01
+  warmup: 2000
+  steps: 100000
+  grad_clip: 1.0
+  pos_weight: 8.0
+  bf16: true

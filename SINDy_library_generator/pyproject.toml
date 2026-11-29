@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sindy-prior"
+version = "0.0.1"
+description = "Learned library priors for Bayesian SINDy"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.2",
+    "sympy>=1.11",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["sindy_prior*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: longer-running tests"]

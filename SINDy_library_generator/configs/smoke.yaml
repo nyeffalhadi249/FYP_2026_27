@@ -1,0 +1,19 @@
+# Tiny config for tests and CI: CPU, under a minute.
+data:
+  N: 64
+  D0: 2
+  top_k: 64
+model:
+  d: 32
+  heads: 4
+  L: 1
+  R: 1
+  F: 16
+  K: 64
+train:
+  batch_size: 4
+  steps: 50
+  warmup: 5
+  bf16: false
+  val_per_bucket: 4
+  normaliser_examples: 64

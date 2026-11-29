@@ -141,9 +141,10 @@ For each non-kinematic row $i$:
 - **Length:** at least $2N$ samples after trimming the differentiator's edge effects.
 - **Reject** a trajectory if any of these hold:
   - it contains NaN/Inf, or any $|x| > 10^3$;
-  - the variance of any state is below $10^{-6}$;
+  - the variance of any state is below $10^{-6}$, measured on the **trimmed** window (the samples the data and labels are built from). Trajectories that settle after an informative transient are kept;
   - the condition number of $I + \tilde D(x)$ exceeds $10^3$ anywhere along the trajectory;
-  - $m = 1$ and the input variance is below $10^{-6}$.
+  - $m = 1$ and the input variance on the trimmed window is below $10^{-6}$;
+  - after labelling (§2.8), any equivalence class has more than $\min\big(8, \max(\lceil 0.05\,T\rceil, 4)\big)$ members (4, 4, 5, 6 for $n \le 2$; 8 for $n \ge 3$). This catches uninformative trajectories, e.g. near an equilibrium, on which many columns become proportional. The fixed ceiling keeps every row's true classes well inside the $K = 64$ refinement candidates.
 
 ### 2.7 Measurement model and differentiation (identical at train and test)
 
@@ -160,10 +161,13 @@ The same function must be used for the benchmark systems.
 
 **Equivalence classes.** Some terms are numerically identical on a given system. For example, in a second-order layout $\theta(x)\,\dot p_j \equiv \theta(x)\,v_j$, because $\dot p_j = v_j$ exactly. To handle this:
 
-1. On the **noise-free** trajectory, using the integrator's exact $\dot x$, evaluate each true term's column and its correlation with every other vocabulary column.
-2. The class of true term $t$ is every term $t'$ with $|\mathrm{corr}(\theta_t, \theta_{t'})| > 0.9999$ (both columns must have std $> 10^{-8}$).
-3. **Training label:** $\ell_{i,t'} = 1$ for every member $t'$ of every true term's class in row $i$, and 0 otherwise.
-4. Store the class assignments with the example for evaluation (§12.2).
+1. On the **noise-free** trajectory, using the integrator's exact $\dot x$, evaluate each true term's column and compare it with every other vocabulary column using **uncentred** cosine similarity. Don't use correlation: it centres the columns and would wrongly accept affine relations $\theta' = a\theta + b$, which are only interchangeable if a constant term absorbs $b$.
+2. The class of true term $t$ is every term $t'$ with
+   $$\frac{|\langle\theta_t, \theta_{t'}\rangle|}{\|\theta_t\|\,\|\theta_{t'}\|} > 0.9999$$
+   (both columns must have $\|\theta\| > 10^{-8}$). This captures exact proportionality $\theta' \approx a\theta$, for example kinematic identities, and a column that is constant along the trajectory being equivalent to the constant term.
+3. Equivalences are pairwise only. Near-identities involving three or more terms (θ ≈ aθ' + bθ'') are ordinary collinearity, which Bayesian SINDy handles, not label equivalence.
+4. **Training label:** $\ell_{i,t'} = 1$ for every member $t'$ of every true term's class in row $i$, and 0 otherwise.
+5. Store the class assignments with the example for evaluation (§12.2).
 
 ---
 

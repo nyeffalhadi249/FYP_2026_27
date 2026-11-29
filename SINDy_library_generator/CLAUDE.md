@@ -71,7 +71,7 @@ NOTES.md        decisions and deviations log
 - `test_generator_terms_in_vocab`: across 1k generated systems per bucket, every true term is found in the vocabulary.
 - `test_benchmarks_in_vocab`: every term of every benchmark system's canonical form (DESIGN §0.3) is in its bucket's vocabulary.
 - `test_labels_match_dynamics`: for noise-free data with exact ẋ, OLS on the true support reproduces ẋ_i with relative residual < 1e-6, for explicit **and** rational systems.
-- `test_equivalence_classes`: in a second-order system, θ(x)·ẋ_p and θ(x)·v land in the same class; unrelated terms don't.
+- `test_equivalence_classes`: in a second-order system, θ(x)·ẋ_p and θ(x)·v land in the same class; unrelated terms don't; a pair related only affinely (θ' = aθ + b, b ≠ 0) does **not** land in the same class; a column that is constant along the trajectory lands in the constant term's class.
 - `test_rational_integration`: for a system with D̃ ≠ 0, the integrated trajectory satisfies (I + D̃)ẋ = N to solver tolerance.
 - `test_dag_matches_trees`: the DAG has one node per unique subexpression, and each root's subtree reconstructs its SymPy term.
 - `test_screening_sanity`: a column equal to the target gives ρ = 1; a pure-noise column gives |ρ| small.

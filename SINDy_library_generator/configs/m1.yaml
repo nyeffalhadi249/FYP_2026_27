@@ -1,0 +1,14 @@
+# M1 scaffold (DESIGN §13): single bucket (3, 0), lookup-table term embeddings,
+# per-index variable embeddings, no set refinement.
+data:
+  N: 512
+  D0: 3
+  buckets: [[3, 0]]
+model:
+  d: 128
+  heads: 4
+  L: 6
+  R: 0
+train:
+  batch_size: 64
+  steps: 100000
